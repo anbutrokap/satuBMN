@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMN 101 – Panduan Barang Milik Negara Kejaksaan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0F0F0F;
+            --bg2: #161616;
+            --bg3: #1E1E1E;
+            --surface: #242424;
+            --border: #2E2E2E;
+            --accent: #E8A020;
+            --accent-dim: rgba(232,160,32,0.12);
+            --text: #F0F0F0;
+            --text-muted: #888;
+            --text-dim: #555;
+            --white: #ffffff;
+            --radius: 6px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse 70% 50% at 10% 5%, rgba(232,160,32,0.08) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 40% at 88% 25%, rgba(80,120,210,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 35% at 55% 90%, rgba(232,160,32,0.05) 0%, transparent 55%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* ── HEADER ── */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: rgba(15,15,15,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-mark {
+            font-family: 'Space Mono', monospace;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--accent);
+        }
+
+        .logo-mark span { color: var(--text-muted); font-weight: 400; }
+
+        nav.desktop {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        nav.desktop a {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+
+        nav.desktop a:hover, nav.desktop a.active { color: var(--text); }
+        nav.desktop a.active { color: var(--accent); }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 10px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 100px 24px 80px;
+            max-width: 1160px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: -120px;
+            width: 600px;
+            height: 500px;
+            background: radial-gradient(ellipse at center, rgba(232,160,32,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-eyebrow::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .hero-title {
+            font-size: clamp(40px, 5vw, 72px);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            color: var(--white);
+        }
+
+        .hero-title em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--accent);
+            color: #000;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 14px 28px;
+            border-radius: var(--radius);
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .cta-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+        /* ── SIDEBAR NAV ── */
+        .sidebar-nav {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .sidebar-nav-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            padding: 16px 20px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        .sidebar-nav a:last-child { border-bottom: none; }
+        .sidebar-nav a:hover { background: var(--surface); }
+
+        .sn-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+            min-width: 26px;
+        }
+
+        .sn-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            flex: 1;
+            transition: color 0.15s;
+        }
+
+        .sidebar-nav a:hover .sn-name { color: var(--text); }
+
+        .sn-arrow {
+            font-size: 14px;
+            color: var(--text-dim);
+            transition: color 0.15s, transform 0.15s;
+        }
+
+        .sidebar-nav a:hover .sn-arrow { color: var(--accent); transform: translateX(3px); }
+
+        /* ── TESTIMONIALS ── */
+        .testimonials {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 72px 24px;
+        }
+
+        .section-wrap { max-width: 1160px; margin: 0 auto; }
+
+        .section-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 1px;
+            background: var(--text-dim);
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .testi-card {
+            background: var(--bg2);
+            padding: 32px;
+        }
+
+        .testi-quote {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testi-author img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--surface);
+        }
+
+        .testi-name { font-size: 13px; font-weight: 600; color: var(--text); }
+        .testi-role { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+
+        /* ── CURRICULUM ── */
+        .curriculum {
+            padding: 80px 24px;
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .curriculum-header {
+            display: flex;
+            align-items: baseline;
+            gap: 20px;
+            margin-bottom: 60px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 24px;
+        }
+
+        .curriculum-title {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--white);
+        }
+
+        .curriculum-count {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        /* Module */
+        .module {
+            margin-bottom: 4px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--bg2);
+            transition: border-color 0.2s;
+        }
+
+        .module:hover { border-color: var(--surface); }
+
+        .module-header {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 24px;
+            padding: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .module-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            color: var(--accent);
+            padding-top: 4px;
+        }
+
+        .module-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+        }
+
+        .module-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-width: 640px;
+        }
+
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .lesson-card {
+            background: var(--bg2);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 24px;
+            transition: background 0.15s;
+            cursor: pointer;
+        }
+
+        a.lesson-card { color: inherit; }
+        a.lesson-card:hover, .lesson-card:hover { background: var(--surface); }
+
+        .lesson-card:hover .lc-arrow { color: var(--accent); transform: translateX(3px); }
+        .lesson-card:hover .lc-title { color: var(--white); }
+
+        .lc-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+            min-width: 28px;
+        }
+
+        .lc-title {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.15s;
+        }
+
+        .lc-arrow {
+            font-size: 14px;
+            color: var(--text-dim);
+            transition: color 0.15s, transform 0.15s;
+        }
+
+        /* coming soon */
+        .lesson-card.coming {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .coming-badge {
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: var(--border);
+            color: var(--text-dim);
+            padding: 3px 7px;
+            border-radius: 4px;
+        }
+
+        /* ── BACK TO TOP ── */
+        .back-to-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #000;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            border: none;
+            font-weight: 700;
+        }
+
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-3px); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            padding: 60px 24px 32px;
+        }
+
+        .footer-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-col-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            display: block;
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            transition: color 0.15s;
+        }
+
+        .footer-links a:hover { color: var(--text); }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 12px;
+            color: var(--text-dim);
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .hero-layout { grid-template-columns: 1fr; gap: 48px; }
+            .testi-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .module-header { grid-template-columns: 1fr; gap: 8px; }
+            .module-num { font-size: 11px; }
+        }
+
+        @media (max-width: 640px) {
+            nav.desktop { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero { padding: 60px 20px 48px; }
+            .hero-title { font-size: 36px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .lessons-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="logo-mark">BMN<span>/101</span></a>
+        <nav class="desktop">
+            <a href="index.html" class="active">Materi</a>
+            <a href="regulasi.html">Regulasi</a>
+            <a href="panduan.html">Panduan</a>
+            <a href="formulir.html">Formulir</a>
+            <a href="faq.html">FAQ</a>
+        </nav>
+        <button class="mobile-menu-btn" aria-label="Buka menu">☰</button>
+    </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+    <div class="hero-eyebrow">rokap JAMBIN</div>
+    <div class="hero-layout">
+        <div class="hero-text">
+            <h1 class="hero-title">Panduan<br>Pengelolaan<br><em>Barang Milik</em><br><em>Negara</em></h1>
+            <p class="hero-desc">Referensi lengkap bagi pegawai Kejaksaan — dari dasar penatausahaan hingga proses penghapusan aset negara secara tertib dan akuntabel.</p>
+            <a href="basic-introduction.html" class="cta-btn">
+                Mulai dari Pengenalan BMN
+                <span>→</span>
+            </a>
+        </div>
+
+        <div class="sidebar-nav">
+            <div class="sidebar-nav-title">Daftar Materi</div>
+            <a href="#basic">
+                <span class="sn-num">01.</span>
+                <span class="sn-name">Pengenalan BMN</span>
+                <span class="sn-arrow">→</span>
+            </a>
+            <a href="#pengelolaan">
+                <span class="sn-num">02.</span>
+                <span class="sn-name">Pengelolaan BMN</span>
+                <span class="sn-arrow">→</span>
+            </a>
+            <a href="#penatausahaan">
+                <span class="sn-num">03.</span>
+                <span class="sn-name">Penatausahaan</span>
+                <span class="sn-arrow">→</span>
+            </a>
+            <a href="#penghapusan">
+                <span class="sn-num">04.</span>
+                <span class="sn-name">Penghapusan BMN</span>
+                <span class="sn-arrow">→</span>
+            </a>
+            <a href="#pelaporan">
+                <span class="sn-num">05.</span>
+                <span class="sn-name">Pelaporan &amp; Inventarisasi</span>
+                <span class="sn-arrow">→</span>
+            </a>
+            <a href="#regulasi">
+                <span class="sn-num">06.</span>
+                <span class="sn-name">Regulasi &amp; Dasar Hukum</span>
+                <span class="sn-arrow">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials">
+    <div class="section-wrap">
+        <div class="section-label">Apa Kata Pegawai</div>
+        <div class="testi-grid">
+            <div class="testi-card">
+                <p class="testi-quote">"Panduan ini sangat membantu saya memahami alur penatausahaan BMN dari awal. Materinya lengkap, terstruktur, dan mudah dipraktikkan langsung di unit kerja."</p>
+                <div class="testi-author">
+                    <img src="durahman_fa.png" alt="">
+                    <div>
+                        <div class="testi-name">Staf Bagian Perlengkapan</div>
+                        <div class="testi-role">Kejaksaan Tinggi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <p class="testi-quote">"Akhirnya ada referensi BMN khusus untuk Kejaksaan. Proses penghapusan aset yang selama ini membingungkan jadi jauh lebih jelas setelah membaca modul ini."</p>
+                <div class="testi-author">
+                    <img src="yusuf_ramli.png" alt="">
+                    <div>
+                        <div class="testi-name">Kasubbag Umum</div>
+                        <div class="testi-role">Kejaksaan Negeri</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <p class="testi-quote">"Sebagai pegawai baru di bagian aset, panduan ini adalah bekal yang saya butuhkan. Penjelasan dasar hukum dan prosedurnya sangat membantu dalam pekerjaan sehari-hari."</p>
+                <div class="testi-author">
+                    <img src="aizcheryz.png" alt="">
+                    <div>
+                        <div class="testi-name">Pengelola BMN</div>
+                        <div class="testi-role">Kejaksaan Agung</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── CURRICULUM ── -->
+<section class="curriculum">
+    <div class="curriculum-header">
+        <h2 class="curriculum-title">Materi yang Dipelajari</h2>
+        <span class="curriculum-count">6 modul</span>
+    </div>
+
+    <!-- 01 Pengenalan BMN -->
+    <div class="module" id="basic">
+        <div class="module-header">
+            <div class="module-num">01 —</div>
+            <div>
+                <h3 class="module-title">Pengenalan BMN</h3>
+                <p class="module-desc">Memahami pengertian Barang Milik Negara, ruang lingkup, dan kedudukannya dalam tata kelola keuangan negara. Fondasi sebelum masuk ke proses pengelolaan dan administrasi BMN di lingkungan Kejaksaan.</p>
+            </div>
+        </div>
+        <div class="lessons-grid">
+            <a href="basic-introduction.html" class="lesson-card">
+                <span class="lc-num">01.</span>
+                <span class="lc-title">Apa itu BMN?</span>
+                <span class="lc-arrow">→</span>
+            </a>
+            <a href="basic-ruanglingkup.html" class="lesson-card">
+                <span class="lc-num">02.</span>
+                <span class="lc-title">Ruang Lingkup BMN</span>
+                <span class="lc-arrow">→</span>
+            </a>
+            <a href="basic-peran.html" class="lesson-card">
+                <span class="lc-num">03.</span>
+                <span class="lc-title">Peran Pengelola &amp; Pengguna BMN</span>
+                <span class="lc-arrow">→</span>
+            </a>
+        </div>
+    </div>
+    <br>
+
+    <!-- 02 Pengelolaan BMN -->
+    <div class="module" id="pengelolaan">
+        <div class="module-header">
+            <div class="module-num">02 —</div>
+            <div>
+                <h3 class="module-title">Pengelolaan BMN</h3>
+                <p class="module-desc">Mempelajari siklus pengelolaan BMN secara menyeluruh — perencanaan kebutuhan, pengadaan, penggunaan, pemanfaatan, pengamanan, hingga pemindahtanganan aset milik negara di lingkungan Kejaksaan.</p>
+            </div>
+        </div>
+        <div class="lessons-grid">
+            <a href="pengelolaan-pengantar.html" class="lesson-card">
+                <span class="lc-num">01.</span>
+                <span class="lc-title">Pengantar Pengelolaan BMN</span>
+                <span class="lc-arrow">→</span>
+            </a>
+            <a href="pengelolaan-perencanaan.html" class="lesson-card">
+                <span class="lc-num">02.</span>
+                <span class="lc-title">Perencanaan Kebutuhan</span>
+                <span class="lc-arrow">→</span>
+            </a>
+            <a href="pengelolaan-penggunaan.html" class="lesson-card">
+                <span class="lc-num">03.</span>
+                <span class="lc-title">Penggunaan BMN</span>
+                <span class="lc-arrow">→</span>
+            </a>
+            <a href="pengelolaan-pemanfaatan.html" class="lesson-card">
+                <span class="lc-num">04.</span>
+                <span class="lc-title">Pemanfaatan BMN</span>
+                <span class="lc-arrow">→</span>
+            </a>
+            <a href="pengelolaan-pengamanan.html" class="lesson-card">
+                <span class="lc-num">05.</span>
+                <span class="lc-title">Pengamanan &amp; Pemeliharaan</span>
+                <span class="lc-arrow">→</span>
+            </a>
+            <a href="pengelolaan-pemindahtanganan.html" class="lesson-card">
+                <span class="lc-num">06.</span>
+                <span class="lc-title">Pemindahtanganan BMN</span>
+                <span class="lc-arrow">→</span>
+            </a>
+        </div>
+    </div>
+    <br>
+
+    <!-- 03 Penatausahaan -->
+    <div class="module" id="penatausahaan">
+        <div class="module-header">
+            <div class="module-num">03 —</div>
+            <div>
+                <h3 class="module-title">Penatausahaan BMN</h3>
+                <p class="module-desc">Proses pencatatan, pembukuan, inventarisasi, dan pelaporan BMN secara sistematis. Penatausahaan yang baik menjamin akurasi data aset negara dan mendukung penyusunan laporan keuangan yang andal.</p>
+            </div>
+        </div>
+        <div class="lessons-grid">
+            <a href="penatausahaan-pengantar.html" class="lesson-card">
+                <span class="lc-num">01.</span>
+                <span class="lc-title">Pengantar Penatausahaan</span>
+                <span class="lc-arrow">→</span>
+            </a>
+            <a href="penatausahaan-pembukuan.html" class="lesson-card">
+                <span class="lc-num">02.</span>
+                <span class="lc-title">Pembukuan BMN</span>
+                <span class="lc-arrow">→</span>
+            </a>
+            <a href="penatausahaan-inventarisasi.html" class="lesson-card">
+                <span class="lc-num">03.</span>
+                <span class="lc-title">Inventarisasi Aset</span>
+                <span class="lc-arrow">→</span>
+            </a>
+            <a href="penatausahaan-pelaporan.html" class="lesson-card">
+                <span class="lc-num">04.</span>
+                <span class="lc-title">Pelaporan BMN</span>
+                <span class="lc-arrow">→</span>
+            </a>
+        </div>
+    </div>
+    <br>
+
+    <!-- 04 Penghapusan BMN -->
+    <div class="module" id="penghapusan">
+        <div class="module-header">
+            <div class="module-num">04 —</div>
+            <div>
+                <h3 class="module-title">Penghapusan BMN</h3>
+                <p class="module-desc">Prosedur dan persyaratan penghapusan BMN dari daftar barang — mulai dari penyebab penghapusan, mekanisme persetujuan, hingga dokumen yang diperlukan agar proses berjalan sesuai ketentuan.</p>
+            </div>
+        </div>
+        <div class="lessons-grid">
+            <div class="lesson-card coming">
+                <span class="lc-num">01.</span>
+                <span class="lc-title">Dasar &amp; Alasan Penghapusan</span>
+                <span class="coming-badge">Segera</span>
+            </div>
+            <div class="lesson-card coming">
+                <span class="lc-num">02.</span>
+                <span class="lc-title">Mekanisme &amp; Persetujuan</span>
+                <span class="coming-badge">Segera</span>
+            </div>
+            <div class="lesson-card coming">
+                <span class="lc-num">03.</span>
+                <span class="lc-title">Dokumen Penghapusan</span>
+                <span class="coming-badge">Segera</span>
+            </div>
+            <div class="lesson-card coming">
+                <span class="lc-num">04.</span>
+                <span class="lc-title">Studi Kasus</span>
+                <span class="coming-badge">Segera</span>
+            </div>
+        </div>
+    </div>
+    <br>
+
+    <!-- 05 Pelaporan & Inventarisasi -->
+    <div class="module" id="pelaporan">
+        <div class="module-header">
+            <div class="module-num">05 —</div>
+            <div>
+                <h3 class="module-title">Pelaporan &amp; Inventarisasi</h3>
+                <p class="module-desc">Penyusunan laporan BMN semesteran dan tahunan, serta pelaksanaan inventarisasi berkala untuk memastikan kesesuaian data fisik dengan catatan administrasi.</p>
+            </div>
+        </div>
+        <div class="lessons-grid">
+            <div class="lesson-card coming">
+                <span class="lc-num">01.</span>
+                <span class="lc-title">Laporan Semesteran BMN</span>
+                <span class="coming-badge">Segera</span>
+            </div>
+            <div class="lesson-card coming">
+                <span class="lc-num">02.</span>
+                <span class="lc-title">Laporan Tahunan BMN</span>
+                <span class="coming-badge">Segera</span>
+            </div>
+            <div class="lesson-card coming">
+                <span class="lc-num">03.</span>
+                <span class="lc-title">Inventarisasi Berkala</span>
+                <span class="coming-badge">Segera</span>
+            </div>
+        </div>
+    </div>
+    <br>
+
+    <!-- 06 Regulasi -->
+    <div class="module" id="regulasi">
+        <div class="module-header">
+            <div class="module-num">06 —</div>
+            <div>
+                <h3 class="module-title">Regulasi &amp; Dasar Hukum</h3>
+                <p class="module-desc">Peraturan perundang-undangan yang menjadi landasan pengelolaan BMN, termasuk PP Nomor 27 Tahun 2014 beserta perubahannya dan Permenkeu terkait di lingkungan Kejaksaan.</p>
+            </div>
+        </div>
+        <div class="lessons-grid">
+            <div class="lesson-card coming">
+                <span class="lc-num">01.</span>
+                <span class="lc-title">PP No. 27 Tahun 2014</span>
+                <span class="coming-badge">Segera</span>
+            </div>
+            <div class="lesson-card coming">
+                <span class="lc-num">02.</span>
+                <span class="lc-title">Permenkeu Terkait BMN</span>
+                <span class="coming-badge">Segera</span>
+            </div>
+            <div class="lesson-card coming">
+                <span class="lc-num">03.</span>
+                <span class="lc-title">Aturan Khusus di Kejaksaan</span>
+                <span class="coming-badge">Segera</span>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- ── BACK TO TOP ── -->
+<button class="back-to-top" aria-label="Kembali ke atas">↑</button>
+
+<!-- ── FOOTER ── -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-col-title">Materi</div>
+                <div class="footer-links">
+                    <a href="basic-introduction.html">Pengenalan BMN</a>
+                    <a href="pengelolaan-pengantar.html">Pengelolaan BMN</a>
+                    <a href="penatausahaan-pengantar.html">Penatausahaan</a>
+                    <a href="penghapusan.html">Penghapusan BMN</a>
+                    <a href="pelaporan.html">Pelaporan &amp; Inventarisasi</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-col-title">Referensi</div>
+                <div class="footer-links">
+                    <a href="regulasi.html">Regulasi &amp; Dasar Hukum</a>
+                    <a href="formulir.html">Formulir &amp; Template</a>
+                    <a href="panduan.html">Panduan Teknis</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-col-title">Institusi</div>
+                <div class="footer-links">
+                    <a href="https://www.kejaksaan.go.id" target="_blank">Kejaksaan Agung RI</a>
+                    <a href="https://www.kemenkeu.go.id" target="_blank">Kementerian Keuangan</a>
+                    <a href="https://www.djkn.kemenkeu.go.id" target="_blank">DJKN Kemenkeu</a>
+                    <a href="https://www.bpk.go.id" target="_blank">BPK RI</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-col-title">Lainnya</div>
+                <div class="footer-links">
+                    <a href="pengumuman.html">Pengumuman</a>
+                    <a href="glosarium.html">Glosarium BMN</a>
+                    <a href="https://sites.google.com/view/saktipelaporan/home">Juknis Sakti</a>
+                    <a href="kontak.html">Kontak</a>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Portal Panduan BMN — Kejaksaan Republik Indonesia</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const btn = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', () => {
+        btn.classList.toggle('visible', window.scrollY > 300);
+    });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const id = a.getAttribute('href');
+            if (id === '#') return;
+            document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+</body>
+</html>

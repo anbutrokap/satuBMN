@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apa itu BMN? — BMN 101</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0F0F0F;
+            --bg2: #161616;
+            --bg3: #1E1E1E;
+            --surface: #242424;
+            --border: #2E2E2E;
+            --accent: #E8A020;
+            --accent-dim: rgba(232,160,32,0.10);
+            --text: #F0F0F0;
+            --text-muted: #888;
+            --text-dim: #555;
+            --white: #ffffff;
+            --radius: 6px;
+            --content-width: 680px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse 70% 50% at 10% 5%, rgba(232,160,32,0.07) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 40% at 88% 25%, rgba(80,120,210,0.06) 0%, transparent 60%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* ── HEADER ── */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: rgba(15,15,15,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo-mark {
+            font-family: 'Space Mono', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .logo-mark span { color: var(--text-muted); font-weight: 400; }
+
+        .header-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+            transition: color 0.2s;
+            margin-left: 16px;
+        }
+
+        .header-back:hover { color: var(--text); }
+
+        .header-divider {
+            width: 1px;
+            height: 20px;
+            background: var(--border);
+        }
+
+        .header-breadcrumb {
+            font-size: 13px;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-breadcrumb span { color: var(--text-muted); }
+
+        .mobile-sidebar-btn {
+            display: none;
+            margin-left: auto;
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 5px 10px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* ── LAYOUT ── */
+        .page-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: calc(100vh - 56px);
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            border-right: 1px solid var(--border);
+            padding: 32px 0;
+            position: sticky;
+            top: 56px;
+            height: calc(100vh - 56px);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) transparent;
+        }
+
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+        .sidebar-module {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-module-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 24px;
+            margin-bottom: 2px;
+        }
+
+        .sm-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            color: var(--text-dim);
+        }
+
+        .sm-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 9px 24px 9px 48px;
+            font-size: 13.5px;
+            color: var(--text-muted);
+            transition: color 0.15s, background 0.15s;
+            border-left: 2px solid transparent;
+            margin-left: -1px;
+        }
+
+        .sidebar-link:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+
+        .sidebar-link.active {
+            color: var(--accent);
+            border-left-color: var(--accent);
+            background: var(--accent-dim);
+        }
+
+        .sidebar-link.locked {
+            color: var(--text-dim);
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .sidebar-link.locked::after {
+            content: ' 🔒';
+            font-size: 10px;
+            opacity: 0.5;
+        }
+
+        /* ── CONTENT ── */
+        .content-area {
+            padding: 56px 80px 120px;
+        }
+
+        /* Article meta */
+        .article-meta {
+            margin-bottom: 48px;
+        }
+
+        .meta-module {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meta-module::before {
+            content: '';
+            display: block;
+            width: 20px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .article-title {
+            font-size: clamp(28px, 3.5vw, 44px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .article-desc {
+            font-size: 17px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .article-divider {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 40px 0;
+            color: var(--text-dim);
+            font-size: 18px;
+            letter-spacing: 6px;
+        }
+
+        /* ── PROSE ── */
+        .prose {
+            max-width: var(--content-width);
+        }
+
+        .prose p {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.85;
+            margin-bottom: 24px;
+        }
+
+        .prose h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            margin: 48px 0 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .prose h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+            margin: 32px 0 12px;
+        }
+
+        .prose blockquote {
+            border-left: 3px solid var(--accent);
+            padding: 16px 24px;
+            background: var(--accent-dim);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 32px 0;
+        }
+
+        .prose blockquote p {
+            font-size: 17px;
+            font-style: italic;
+            color: var(--text);
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .prose ul, .prose ol {
+            margin: 0 0 24px 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .prose ul li, .prose ol li {
+            position: relative;
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+
+        .prose ul li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 13px;
+        }
+
+        .prose ol {
+            counter-reset: ol-counter;
+        }
+
+        .prose ol li {
+            counter-increment: ol-counter;
+        }
+
+        .prose ol li::before {
+            content: counter(ol-counter, decimal-leading-zero) '.';
+            position: absolute;
+            left: 0;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--accent);
+            top: 4px;
+        }
+
+        /* Info card */
+        .info-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin: 32px 0;
+            display: flex;
+            gap: 16px;
+        }
+
+        .info-card-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .info-card-body p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        .info-card-body strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        /* Definition highlight */
+        .definition {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin: 28px 0;
+        }
+
+        .definition-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .definition p {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.75;
+            margin: 0 !important;
+        }
+
+        /* Diagram / visual box */
+        .visual-box {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 32px;
+            margin: 32px 0;
+            text-align: center;
+        }
+
+        .diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .diagram-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .diagram-box.accent {
+            background: var(--accent-dim);
+            border-color: rgba(232,160,32,0.3);
+            color: var(--accent);
+        }
+
+        .diagram-arrow {
+            font-size: 20px;
+            color: var(--text-dim);
+            padding: 0 12px;
+        }
+
+        .visual-caption {
+            font-size: 12px;
+            font-family: 'Space Mono', monospace;
+            color: var(--text-dim);
+            letter-spacing: 0.06em;
+        }
+
+        /* Key points */
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 28px 0;
+        }
+
+        .key-point {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .kp-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .kp-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .kp-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ── NEXT LESSON ── */
+        .next-lesson {
+            margin-top: 72px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            max-width: var(--content-width);
+        }
+
+        .next-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 16px;
+        }
+
+        .next-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px 28px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .next-card:hover {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+
+        .next-card:hover .next-arrow { color: var(--accent); transform: translateX(4px); }
+
+        .next-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .next-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .next-arrow {
+            font-size: 24px;
+            color: var(--text-dim);
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        /* ── BACK TO TOP ── */
+        .back-to-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #000;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-3px); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 960px) {
+            .page-layout { grid-template-columns: 1fr; }
+            .sidebar {
+                display: none;
+                position: fixed;
+                top: 56px;
+                left: 0;
+                width: 280px;
+                height: calc(100vh - 56px);
+                z-index: 150;
+                background: var(--bg2);
+                border-right: 1px solid var(--border);
+                padding: 24px 0;
+            }
+            .sidebar.open { display: block; }
+            .mobile-sidebar-btn { display: block; }
+            .content-area { padding: 40px 24px 80px; }
+            .key-points { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .diagram { flex-direction: column; gap: 8px; }
+            .diagram-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="logo-mark">BMN<span>/101</span></a>
+        <div class="header-divider"></div>
+        <a href="index.html" class="header-back">
+            ← Kembali ke Materi
+        </a>
+        <div class="header-divider"></div>
+        <div class="header-breadcrumb">
+            Pengenalan BMN <span>/</span> Apa itu BMN?
+        </div>
+        <button class="mobile-sidebar-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+    </div>
+</header>
+
+<div class="page-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+
+        <div class="sidebar-module">
+            <div class="sidebar-module-label">
+                <span class="sm-num">01.</span>
+                <span class="sm-title">Pengenalan BMN</span>
+            </div>
+            <a href="basic-introduction.html" class="sidebar-link active">Apa itu BMN?</a>
+            <a href="basic-ruanglingkup.html" class="sidebar-link">Ruang Lingkup BMN</a>
+            <a href="basic-peran.html" class="sidebar-link">Peran Pengelola &amp; Pengguna</a>
+        </div>
+
+        <div class="sidebar-module">
+            <div class="sidebar-module-label">
+                <span class="sm-num">02.</span>
+                <span class="sm-title">Pengelolaan BMN</span>
+            </div>
+            <a href="pengelolaan-pengantar.html" class="sidebar-link">Pengantar Pengelolaan</a>
+            <a href="pengelolaan-perencanaan.html" class="sidebar-link">Perencanaan Kebutuhan</a>
+            <a href="pengelolaan-penggunaan.html" class="sidebar-link">Penggunaan BMN</a>
+            <a href="pengelolaan-pemanfaatan.html" class="sidebar-link">Pemanfaatan BMN</a>
+            <a href="pengelolaan-pengamanan.html" class="sidebar-link">Pengamanan &amp; Pemeliharaan</a>
+            <a href="pengelolaan-pemindahtanganan.html" class="sidebar-link">Pemindahtanganan BMN</a>
+        </div>
+
+        <div class="sidebar-module">
+            <div class="sidebar-module-label">
+                <span class="sm-num">03.</span>
+                <span class="sm-title">Penatausahaan</span>
+            </div>
+            <a href="penatausahaan-pengantar.html" class="sidebar-link">Pengantar Penatausahaan</a>
+            <a href="penatausahaan-pembukuan.html" class="sidebar-link">Pembukuan BMN</a>
+            <a href="penatausahaan-inventarisasi.html" class="sidebar-link">Inventarisasi Aset</a>
+            <a href="penatausahaan-pelaporan.html" class="sidebar-link">Pelaporan BMN</a>
+        </div>
+
+        <div class="sidebar-module">
+            <div class="sidebar-module-label">
+                <span class="sm-num">04.</span>
+                <span class="sm-title">Penghapusan BMN</span>
+            </div>
+            <a href="#" class="sidebar-link locked">Dasar &amp; Alasan Penghapusan</a>
+            <a href="#" class="sidebar-link locked">Mekanisme &amp; Persetujuan</a>
+            <a href="#" class="sidebar-link locked">Dokumen Penghapusan</a>
+            <a href="#" class="sidebar-link locked">Studi Kasus</a>
+        </div>
+
+        <div class="sidebar-module">
+            <div class="sidebar-module-label">
+                <span class="sm-num">05.</span>
+                <span class="sm-title">Pelaporan &amp; Inventarisasi</span>
+            </div>
+            <a href="#" class="sidebar-link locked">Laporan Semesteran BMN</a>
+            <a href="#" class="sidebar-link locked">Laporan Tahunan BMN</a>
+            <a href="#" class="sidebar-link locked">Inventarisasi Berkala</a>
+        </div>
+
+        <div class="sidebar-module">
+            <div class="sidebar-module-label">
+                <span class="sm-num">06.</span>
+                <span class="sm-title">Regulasi &amp; Dasar Hukum</span>
+            </div>
+            <a href="#" class="sidebar-link locked">PP No. 27 Tahun 2014</a>
+            <a href="#" class="sidebar-link locked">Permenkeu Terkait BMN</a>
+            <a href="#" class="sidebar-link locked">Aturan Khusus Kejaksaan</a>
+        </div>
+
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="content-area">
+
+        <div class="article-meta">
+            <div class="meta-module">Modul 01 — Pengenalan BMN</div>
+            <h1 class="article-title">Apa itu Barang<br>Milik Negara?</h1>
+            <div class="next-label">andric - biro perlengkapan</div>
+            <p class="article-desc">Artikel ini membahas pengertian BMN, dasar hukumnya, dan bagaimana BMN hadir dalam keseharian kerja di lingkungan Kejaksaan.</p>
+        </div>
+
+        <div class="article-divider">· · ·</div>
+
+        <div class="prose">
+
+            <p>Seberapa sering Anda memakai kendaraan dinas untuk menuju kantor, duduk di kursi kerja yang disediakan instansi, atau mencetak dokumen menggunakan printer kantor? Semua benda itu, meski terasa biasa, memiliki status hukum yang jelas di mata negara.</p>
+
+            <p>Kendaraan, meja, kursi, gedung, hingga tanah yang digunakan oleh Kejaksaan dalam menjalankan tugasnya — semuanya masuk dalam satu kategori yang disebut <strong>Barang Milik Negara (BMN)</strong>.</p>
+
+            <div class="definition">
+                <div class="definition-label">Definisi Resmi</div>
+                <p>Berdasarkan <strong>PP No. 27 Tahun 2014</strong>, Barang Milik Negara adalah semua barang yang dibeli atau diperoleh atas beban Anggaran Pendapatan dan Belanja Negara (APBN), atau berasal dari perolehan lainnya yang sah.</p>
+            </div>
+
+            <p>Artinya, setiap aset yang pengadaannya menggunakan uang negara — baik melalui pembelian langsung, hibah, maupun rampasan yang diputuskan pengadilan — wajib dikelola sebagai BMN dan dicatat dalam sistem penatausahaan negara.</p>
+
+            <div class="article-divider">· · ·</div>
+
+            <h2>BMN dalam Keseharian Kejaksaan</h2>
+
+            <p>Di lingkungan Kejaksaan, BMN hadir dalam berbagai bentuk. Ketika jaksa menyusun surat tuntutan, ia menggunakan komputer dan printer yang merupakan BMN. Ketika sidang berlangsung di gedung Kejaksaan, gedung itu pun adalah BMN. Bahkan kendaraan operasional yang mengawal tahanan termasuk dalam kategori yang sama.</p>
+
+            <div class="key-points">
+                <div class="key-point">
+                    <span class="kp-icon">🏢</span>
+                    <div>
+                        <div class="kp-title">Aset Tidak Bergerak</div>
+                        <div class="kp-desc">Tanah, gedung kantor, dan bangunan permanen yang digunakan Kejaksaan.</div>
+                    </div>
+                </div>
+                <div class="key-point">
+                    <span class="kp-icon">🚗</span>
+                    <div>
+                        <div class="kp-title">Aset Bergerak</div>
+                        <div class="kp-desc">Kendaraan dinas, peralatan kantor, komputer, dan perlengkapan operasional.</div>
+                    </div>
+                </div>
+                <div class="key-point">
+                    <span class="kp-icon">⚖️</span>
+                    <div>
+                        <div class="kp-title">Barang Rampasan</div>
+                        <div class="kp-desc">Aset yang dirampas berdasarkan putusan pengadilan yang berkekuatan hukum tetap.</div>
+                    </div>
+                </div>
+                <div class="key-point">
+                    <span class="kp-icon">🎁</span>
+                    <div>
+                        <div class="kp-title">Perolehan Lain yang Sah</div>
+                        <div class="kp-desc">Hibah, donasi, atau transfer dari kementerian/lembaga lain sesuai ketentuan.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-divider">· · ·</div>
+
+            <h2>Fungsi Pengelolaan BMN</h2>
+
+            <p>Bayangkan jika tidak ada sistem yang mencatat keberadaan aset negara. Kendaraan dinas bisa dipakai pribadi tanpa jejak. Gedung kantor bisa terbengkalai tanpa ada yang bertanggung jawab. Printer rusak tidak ada yang memperbaiki karena tidak tercatat di mana-mana.</p>
+
+            <p>Di sinilah pengelolaan BMN berperan. Ia menjadi jembatan antara <strong>kebutuhan operasional instansi</strong> dengan <strong>kewajiban akuntabilitas negara</strong>.</p>
+
+            <div class="visual-box">
+                <div class="diagram">
+                    <div class="diagram-box">Pengadaan<br><small style="color:var(--text-dim);font-size:11px">APBN / Perolehan Sah</small></div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="diagram-box accent">Pengelolaan BMN<br><small style="font-size:11px">Pencatatan, Penggunaan,<br>Pemeliharaan</small></div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="diagram-box">Penghapusan<br><small style="color:var(--text-dim);font-size:11px">Sesuai Prosedur</small></div>
+                </div>
+                <div class="visual-caption">Siklus hidup Barang Milik Negara</div>
+            </div>
+
+            <p>Pengelolaan yang baik memastikan setiap aset negara digunakan secara optimal, dipelihara dengan semestinya, dan pada akhirnya dihapuskan sesuai prosedur — sehingga tidak ada aset yang hilang tanpa pertanggungjawaban.</p>
+
+            <div class="article-divider">· · ·</div>
+
+            <h2>Mengapa Penting bagi Pegawai Kejaksaan?</h2>
+
+            <p>Sebagai pegawai Kejaksaan, Anda bukan sekadar pengguna aset. Anda adalah bagian dari rantai pertanggungjawaban negara atas aset tersebut. Memahami BMN berarti memahami hak dan kewajiban Anda dalam:</p>
+
+            <ul>
+                <li>Menggunakan aset negara sesuai peruntukannya</li>
+                <li>Melaporkan kondisi aset secara jujur dan tepat waktu</li>
+                <li>Menjaga aset dari kerusakan, kehilangan, dan penyalahgunaan</li>
+                <li>Mendukung proses audit dan pemeriksaan dengan data yang akurat</li>
+            </ul>
+
+            <div class="info-card">
+                <div class="info-card-icon">📌</div>
+                <div class="info-card-body">
+                    <strong>Catatan Penting</strong>
+                    <p>Penyalahgunaan BMN — termasuk penggunaan di luar tupoksi, peminjaman tanpa izin, atau tidak melaporkan kondisi aset — dapat berimplikasi hukum bagi pegawai yang bersangkutan berdasarkan ketentuan yang berlaku.</p>
+                </div>
+            </div>
+
+            <blockquote>
+                <p>"Singkatnya, BMN adalah wujud nyata uang rakyat yang sudah dibelanjakan. Mengelolanya dengan baik adalah bentuk pertanggungjawaban kita kepada negara."</p>
+            </blockquote>
+
+        </div>
+
+        <!-- ── NEXT LESSON ── -->
+        <div class="next-lesson">
+            <div class="next-label">Materi Berikutnya</div>
+            <a href="basic-ruanglingkup.html" class="next-card">
+                <div>
+                    <div class="next-title">Ruang Lingkup BMN</div>
+                    <div class="next-subtitle">Modul 01 · Pelajaran 02</div>
+                </div>
+                <div class="next-arrow">→</div>
+            </a>
+        </div>
+
+    </main>
+</div>
+
+<!-- ── BACK TO TOP ── -->
+<button class="back-to-top" aria-label="Kembali ke atas">↑</button>
+
+<script>
+    const btn = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', () => {
+        btn.classList.toggle('visible', window.scrollY > 300);
+    });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
